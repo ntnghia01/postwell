@@ -1,0 +1,13 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "types": ["node", "vite/client"],
+    "paths": {
+      "@docxwell/core": ["./packages/core/src/index.ts"],
+      "@docxwell/tiptap": ["./packages/tiptap/src/index.ts"],
+      "@docxwell/react": ["./packages/react/src/index.ts"]
+    }
+  },
+  "include": ["packages/*/src", "packages/*/test", "apps/*/src"]
+}

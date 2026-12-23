@@ -1,0 +1,35 @@
+{
+  "name": "@docxwell/core",
+  "version": "0.1.0",
+  "description": "Read, edit and write DOCX files without losing what the editor does not understand.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "docx",
+    "word",
+    "ooxml",
+    "editor",
+    "tiptap",
+    "prosemirror"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "fflate": "^0.8.4"
+  }
+}

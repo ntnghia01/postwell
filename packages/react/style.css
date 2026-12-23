@@ -1,0 +1,144 @@
+@import "@docxwell/tiptap/style.css";
+
+.docxwell-editor {
+  --docxwell-accent: #2f6bed;
+  --docxwell-border: #dfe3ea;
+  --docxwell-surface: #fff;
+  --docxwell-canvas: #f0f2f5;
+  --docxwell-text: #2a303c;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+  color: var(--docxwell-text);
+}
+.docxwell-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--docxwell-border);
+  background: var(--docxwell-surface);
+  font:
+    13px system-ui,
+    sans-serif;
+}
+.docxwell-toolbar hr {
+  width: 1px;
+  height: 20px;
+  margin: 0 5px;
+  border: 0;
+  background: var(--docxwell-border);
+}
+.docxwell-toolbar button,
+.docxwell-toolbar select,
+.docxwell-color {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 6px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.docxwell-color {
+  position: relative;
+}
+.docxwell-toolbar select {
+  max-width: 130px;
+  border-color: var(--docxwell-border);
+}
+.docxwell-toolbar :is(button, select, .docxwell-color):hover:not(:disabled) {
+  background: var(--docxwell-canvas);
+}
+.docxwell-toolbar button[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--docxwell-accent) 14%, transparent);
+  color: var(--docxwell-accent);
+}
+.docxwell-toolbar :disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.docxwell-toolbar :is(button, select, input):focus-visible,
+.docxwell-color:focus-within {
+  outline: 2px solid var(--docxwell-accent);
+  outline-offset: 1px;
+}
+.docxwell-color span {
+  border-bottom: 3px solid;
+  line-height: 1.1;
+  font-weight: 600;
+}
+.docxwell-color input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.docxwell-popover-anchor {
+  position: relative;
+}
+.docxwell-popover {
+  position: absolute;
+  z-index: 10;
+  top: calc(100% + 6px);
+  right: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  width: 300px;
+  padding: 10px;
+  border: 1px solid var(--docxwell-border);
+  border-radius: 8px;
+  background: var(--docxwell-surface);
+  box-shadow: 0 8px 24px rgb(20 30 60 / 14%);
+}
+.docxwell-popover input {
+  flex: 1;
+  min-width: 0;
+  padding: 0 8px;
+  border: 1px solid var(--docxwell-border);
+  border-radius: 6px;
+  font: inherit;
+}
+.docxwell-popover button {
+  border-color: var(--docxwell-border);
+}
+.docxwell-popover p {
+  width: 100%;
+  margin: 0;
+  color: #c0262d;
+}
+.docxwell-canvas {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 24px;
+  background: var(--docxwell-canvas);
+}
+.docxwell-page {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  margin: 0 auto;
+  background: #fff;
+  box-shadow: 0 1px 4px rgb(20 30 60 / 18%);
+}
+.docxwell-page > div {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.docxwell-page .docxwell {
+  flex: 1;
+  min-width: 0;
+}

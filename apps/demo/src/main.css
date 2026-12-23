@@ -1,0 +1,57 @@
+body {
+  margin: 0;
+}
+main {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  font:
+    14px system-ui,
+    sans-serif;
+}
+main > .docxwell-editor {
+  flex: 1;
+}
+header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-bottom: 1px solid #dfe3ea;
+}
+header span {
+  flex: 1;
+  overflow: hidden;
+  color: #667085;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+header :is(button, label) {
+  position: relative;
+  padding: 6px 12px;
+  border: 1px solid #dfe3ea;
+  border-radius: 7px;
+  background: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+header label:focus-within {
+  outline: 2px solid #2f6bed;
+}
+header label input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+header .primary {
+  border-color: #2f6bed;
+  background: #2f6bed;
+  color: #fff;
+}
+[role="alert"] {
+  margin: 0;
+  padding: 8px 14px;
+  background: #fff4e5;
+}
