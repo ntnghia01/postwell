@@ -1,18 +1,18 @@
 /* Layout for the content of a DOCX file. Fonts, sizes and spacing come from the file itself. */
-.docxwell {
+.postwell-docx {
   color: #000;
   white-space: pre-wrap;
   overflow-wrap: break-word;
   tab-size: 36pt;
   outline: none;
 }
-.docxwell [data-docx-p] {
+.postwell-docx [data-docx-p] {
   margin: 0;
   font-size: inherit;
   font-weight: inherit;
   min-height: 1em;
 }
-.docxwell [data-marker]::before {
+.postwell-docx [data-marker]::before {
   content: attr(data-marker);
   display: inline-block;
   box-sizing: border-box;
@@ -20,35 +20,35 @@
   padding-right: 0.3em;
   text-indent: 0;
 }
-.docxwell a {
+.postwell-docx a {
   color: #0563c1;
   text-decoration: underline;
   cursor: text;
 }
-.docxwell mark {
+.postwell-docx mark {
   color: inherit;
 }
-.docxwell img {
+.postwell-docx img {
   max-width: 100%;
   object-fit: fill;
 }
-.docxwell .ProseMirror-selectednode {
+.postwell-docx .ProseMirror-selectednode {
   outline: 2px solid #4a7dfc;
 }
 
-.docxwell .tableWrapper {
+.postwell-docx .tableWrapper {
   overflow-x: auto;
   /* Word lines up the text of a table with the margin, so its borders stick out. */
   margin: 0 -5.4pt;
 }
-.docxwell table {
+.postwell-docx table {
   border-collapse: collapse;
   table-layout: fixed;
   /* Applies until the columns have widths of their own. */
   width: 100%;
 }
-.docxwell td,
-.docxwell th {
+.postwell-docx td,
+.postwell-docx th {
   position: relative;
   border: 1px solid #000;
   padding: 0 5.4pt;
@@ -56,83 +56,83 @@
   text-align: left;
   font-weight: inherit;
 }
-.docxwell table[data-borderless] :is(td, th) {
+.postwell-docx table[data-borderless] :is(td, th) {
   border: 1px dashed #d5d9e0;
 }
-.docxwell .selectedCell::after {
+.postwell-docx .selectedCell::after {
   content: "";
   position: absolute;
   inset: 0;
   background: rgb(74 125 252 / 18%);
   pointer-events: none;
 }
-.docxwell .column-resize-handle {
+.postwell-docx .column-resize-handle {
   position: absolute;
   inset: 0 -2px 0 auto;
   width: 4px;
   background: #4a7dfc;
   pointer-events: none;
 }
-.docxwell.resize-cursor {
+.postwell-docx.resize-cursor {
   cursor: col-resize;
 }
 
-.docxwell [data-docx-inline],
-.docxwell [data-docx-block] {
+.postwell-docx [data-docx-inline],
+.postwell-docx [data-docx-block] {
   background: rgb(120 130 150 / 12%);
   border-radius: 2px;
   text-indent: 0;
 }
-.docxwell [data-docx-block] {
+.postwell-docx [data-docx-block] {
   margin: 4pt 0;
   padding: 4pt 6pt;
 }
-.docxwell [data-kind="marker"] {
+.postwell-docx [data-kind="marker"] {
   display: inline;
   margin: 0;
   padding: 0;
   background: none;
 }
-.docxwell [data-docx-block][data-kind="marker"] {
+.postwell-docx [data-docx-block][data-kind="marker"] {
   display: none;
 }
-.docxwell [data-kind="insertion"] {
+.postwell-docx [data-kind="insertion"] {
   color: #1a7f37;
   text-decoration: underline;
 }
-.docxwell [data-kind="deletion"] {
+.postwell-docx [data-kind="deletion"] {
   color: #cf222e;
   text-decoration: line-through;
 }
 
-.docxwell [data-page-break] {
+.postwell-docx [data-page-break] {
   display: block;
   height: 0;
   margin: 8pt 0;
   border-top: 1px dashed #9aa3b2;
 }
-.docxwell [data-page-break-before] {
+.postwell-docx [data-page-break-before] {
   border-top: 1px dashed #9aa3b2;
 }
 
-.docxwell [data-flags~="no-bold"] {
+.postwell-docx [data-flags~="no-bold"] {
   font-weight: normal;
 }
-.docxwell [data-flags~="no-italic"] {
+.postwell-docx [data-flags~="no-italic"] {
   font-style: normal;
 }
-.docxwell [data-flags~="no-underline"] {
+.postwell-docx [data-flags~="no-underline"] {
   text-decoration: none;
 }
-.docxwell [data-flags~="caps"] {
+.postwell-docx [data-flags~="caps"] {
   text-transform: uppercase;
 }
-.docxwell [data-flags~="small-caps"] {
+.postwell-docx [data-flags~="small-caps"] {
   font-variant: small-caps;
 }
-.docxwell [data-flags~="double-strike"] {
+.postwell-docx [data-flags~="double-strike"] {
   text-decoration: line-through double;
 }
-.docxwell [data-flags~="hidden"] {
+.postwell-docx [data-flags~="hidden"] {
   opacity: 0.4;
 }

@@ -1,8 +1,13 @@
 {
-  "name": "@docxwell/core",
-  "version": "0.1.0",
+  "name": "@postwell/docx",
+  "version": "0.2.0",
   "description": "Read, edit and write DOCX files without losing what the editor does not understand.",
   "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ntnghia01/docxwell.git",
+    "directory": "packages/docx"
+  },
   "type": "module",
   "sideEffects": false,
   "exports": {

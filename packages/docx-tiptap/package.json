@@ -1,0 +1,59 @@
+{
+  "name": "@postwell/docx-tiptap",
+  "version": "0.2.0",
+  "description": "Tiptap extensions for editing DOCX files.",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ntnghia01/docxwell.git",
+    "directory": "packages/docx-tiptap"
+  },
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./style.css": "./style.css"
+  },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "style.css"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "docx",
+    "word",
+    "ooxml",
+    "editor",
+    "tiptap",
+    "prosemirror"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@postwell/docx": "workspace:^",
+    "@tiptap/extension-highlight": "^3.35.0",
+    "@tiptap/extension-image": "^3.35.0",
+    "@tiptap/extension-subscript": "^3.35.0",
+    "@tiptap/extension-superscript": "^3.35.0",
+    "@tiptap/extension-table": "^3.35.0",
+    "@tiptap/extension-text-style": "^3.35.0",
+    "@tiptap/starter-kit": "^3.35.0"
+  },
+  "peerDependencies": {
+    "@tiptap/core": "^3.35.0",
+    "@tiptap/pm": "^3.35.0"
+  },
+  "devDependencies": {
+    "@tiptap/core": "^3.35.0",
+    "@tiptap/pm": "^3.35.0"
+  }
+}

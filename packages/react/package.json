@@ -1,8 +1,13 @@
 {
-  "name": "@docxwell/react",
-  "version": "0.1.0",
-  "description": "Ready-made DOCX editor component for React.",
+  "name": "@postwell/react",
+  "version": "0.2.0",
+  "description": "Ready-made blog post editor component for React.",
   "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ntnghia01/docxwell.git",
+    "directory": "packages/react"
+  },
   "type": "module",
   "sideEffects": [
     "*.css"
@@ -23,19 +28,18 @@
     "access": "public"
   },
   "keywords": [
-    "docx",
-    "word",
-    "ooxml",
+    "blog",
     "editor",
-    "tiptap",
-    "prosemirror"
+    "rich-text",
+    "wysiwyg",
+    "react",
+    "tiptap"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.json"
   },
   "dependencies": {
-    "@docxwell/core": "workspace:^",
-    "@docxwell/tiptap": "workspace:^",
+    "@postwell/editor": "workspace:^",
     "@tiptap/core": "^3.35.0",
     "@tiptap/pm": "^3.35.0",
     "@tiptap/react": "^3.35.0"

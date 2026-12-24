@@ -7,9 +7,10 @@ const src = (name: string) =>
 export default defineConfig({
   resolve: {
     alias: {
-      '@docxwell/core': src('core'),
-      '@docxwell/tiptap': src('tiptap'),
-      '@docxwell/react': src('react'),
+      '@postwell/docx': src('docx'),
+      '@postwell/docx-tiptap': src('docx-tiptap'),
+      '@postwell/editor': src('editor'),
+      '@postwell/react': src('react'),
     },
   },
   test: { include: ['packages/*/test/**/*.test.{ts,tsx}'] },

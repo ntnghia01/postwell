@@ -20,4 +20,4 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm test
       - run: pnpm build
-      - run: pnpm --filter @docxwell/demo build
+      - run: pnpm --filter @postwell/demo build

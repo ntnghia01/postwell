@@ -1,24 +1,22 @@
-import type { DocxDocument, SaveResult } from '@docxwell/core';
-import { docxEditorOptions, saveDocx } from '@docxwell/tiptap';
-import type { Editor, Extensions } from '@tiptap/core';
+'use client';
+import { type PostOptions, postExtensions, toHTML } from '@postwell/editor';
+import type { Editor, Extensions, JSONContent } from '@tiptap/core';
 import { EditorContent, useEditor } from '@tiptap/react';
-import { forwardRef, type ReactNode, useImperativeHandle, useMemo } from 'react';
+import {
+  forwardRef,
+  type ReactNode,
+  useEffect,
+  useImperativeHandle,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import { en, type Labels } from './labels.js';
-import { DocxToolbar } from './toolbar.js';
+import { PostToolbar } from './toolbar.js';
 
-export interface DocxEditorHandle {
-  editor: Editor;
-  /** Writes the current content to a DOCX file. */
-  save: () => SaveResult;
-}
-
-export interface DocxEditorProps {
-  /** From `openDocx` or `createDocx`. A different document replaces the content. */
-  document: DocxDocument;
+interface BaseProps extends PostOptions {
   editable?: boolean;
-  /** Called after every change. Saving is not free, so call `save` only when needed. */
-  onChange?: (editor: Editor) => void;
-  /** More Tiptap extensions. Read once per document. */
+  /** More Tiptap extensions. Read once. */
   extensions?: Extensions;
   labels?: Labels;
   /** Extra controls at the start of the toolbar. */
@@ -27,73 +25,118 @@ export interface DocxEditorProps {
   className?: string;
 }
 
-const keys = new WeakMap<DocxDocument, number>();
-let lastKey = 0;
-const keyOf = (document: DocxDocument) => {
-  if (!keys.has(document)) keys.set(document, ++lastKey);
-  return keys.get(document);
-};
+interface HtmlProps {
+  /** What `value` and `onChange` use. Default `'html'`. */
+  format?: 'html';
+  /** The post. An empty post is `''`. */
+  value?: string;
+  onChange?: (html: string, editor: Editor) => void;
+}
 
-/** An editor for DOCX files, with a toolbar and a page. */
-export const DocxEditor = forwardRef<DocxEditorHandle | null, DocxEditorProps>(
-  // A document has its own styles, numbering and undo history, so it gets its own editor.
-  (props, ref) => <DocumentEditor key={keyOf(props.document)} {...props} ref={ref} />,
-);
-DocxEditor.displayName = 'DocxEditor';
+interface JsonProps {
+  format: 'json';
+  /** The post, or `null` for an empty one. */
+  value?: JSONContent | null;
+  onChange?: (json: JSONContent, editor: Editor) => void;
+}
 
-const DocumentEditor = forwardRef<DocxEditorHandle | null, DocxEditorProps>(function DocumentEditor(
-  {
-    document,
-    editable = true,
-    onChange,
-    extensions,
-    labels = en,
-    toolbarStart,
-    hideToolbar,
-    className,
-  },
-  ref,
-) {
-  const options = useMemo(() => docxEditorOptions(document), [document]);
-  const editor = useEditor(
-    {
-      ...options,
-      extensions: [...options.extensions, ...(extensions ?? [])],
+/** `headingLevels`, `placeholder` and `extensions` are read once, when the editor is created. */
+export type PostEditorProps = BaseProps & (HtmlProps | JsonProps);
+
+/** A blog post editor with a toolbar. The ref is the Tiptap editor. */
+export const PostEditor = forwardRef<Editor | null, PostEditorProps>(
+  function PostEditor(props, ref) {
+    const { value, editable = true, labels = en, className } = props;
+    const [failed, setFailed] = useState('');
+
+    // The editor lives longer than a render, so it reads the current props from here.
+    const latest = useRef(props);
+    useEffect(() => {
+      latest.current = props;
+    });
+    const [extensions] = useState(() => [
+      ...postExtensions({
+        headingLevels: props.headingLevels,
+        placeholder: props.placeholder ?? labels.placeholder,
+        onImageUpload: props.onImageUpload && ((file) => latest.current.onImageUpload!(file)),
+        onImageUploadError: (error, file) => {
+          const { onImageUploadError } = latest.current;
+          if (onImageUploadError) onImageUploadError(error, file);
+          else setFailed(file.name);
+        },
+      }),
+      ...(props.extensions ?? []),
+    ]);
+
+    // The value the content stands for, to tell a new post from our own change coming back.
+    const known = useRef<string | JSONContent | null | undefined>(value);
+    const [initial] = useState(value);
+    const editorProps = useMemo(
+      () => ({
+        attributes: {
+          class: 'postwell-content',
+          role: 'textbox',
+          'aria-multiline': 'true',
+          'aria-label': labels.content,
+        },
+      }),
+      [labels.content],
+    );
+    const editor = useEditor({
+      extensions,
+      content: initial,
       editable,
       immediatelyRender: false,
-      editorProps: { attributes: { role: 'textbox', 'aria-label': labels.content } },
-      onUpdate: ({ editor }) => onChange?.(editor),
-    },
-    [document],
-  );
-  useImperativeHandle<DocxEditorHandle | null, DocxEditorHandle | null>(
-    ref,
-    () => editor && { editor, save: () => saveDocx(editor) },
-    [editor],
-  );
+      editorProps,
+      onUpdate: ({ editor }) => {
+        const { format, onChange } = latest.current;
+        if (format === 'json') {
+          const json = editor.getJSON();
+          known.current = json;
+          onChange?.(json, editor);
+        } else {
+          const html = toHTML(editor.state.doc);
+          known.current = html;
+          onChange?.(html, editor);
+        }
+      },
+    });
+    useImperativeHandle<Editor | null, Editor | null>(ref, () => editor, [editor]);
 
-  const { width, height, margin } = document.page;
-  return (
-    <div className={['docxwell-editor', className].filter(Boolean).join(' ')}>
-      {editor && !hideToolbar && (
-        <DocxToolbar editor={editor} labels={labels}>
-          {toolbarStart}
-        </DocxToolbar>
-      )}
-      <div className="docxwell-canvas">
-        <div
-          className="docxwell-page"
-          style={{
-            width: `${width}pt`,
-            minHeight: `${height}pt`,
-            padding: [margin.top, margin.right, margin.bottom, margin.left]
-              .map((v) => `${v}pt`)
-              .join(' '),
-          }}
-        >
+    // `useEditor` only looks at `editable` when it creates the editor.
+    useEffect(() => {
+      if (!editor || editor.isEditable === editable) return;
+      editor.setEditable(editable, false);
+      // Tells the toolbar, which follows transactions.
+      editor.view.dispatch(editor.state.tr);
+    }, [editor, editable]);
+
+    useEffect(() => {
+      if (!editor || value === undefined || value === known.current) return;
+      known.current = value;
+      // Undo must not bring back the previous post.
+      editor.chain().setMeta('addToHistory', false).setContent(value, { emitUpdate: false }).run();
+    }, [editor, value]);
+
+    return (
+      <div className={['postwell-editor', className].filter(Boolean).join(' ')}>
+        {editor && !props.hideToolbar && (
+          <PostToolbar editor={editor} labels={labels}>
+            {props.toolbarStart}
+          </PostToolbar>
+        )}
+        {failed && (
+          <p className="postwell-error" role="alert">
+            {labels.uploadFailed}: {failed}
+            <button type="button" onClick={() => setFailed('')}>
+              {labels.dismiss}
+            </button>
+          </p>
+        )}
+        <div className="postwell-body">
           <EditorContent editor={editor} />
         </div>
       </div>
-    </div>
-  );
-});
+    );
+  },
+);

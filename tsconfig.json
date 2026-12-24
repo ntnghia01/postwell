@@ -4,9 +4,10 @@
     "noEmit": true,
     "types": ["node", "vite/client"],
     "paths": {
-      "@docxwell/core": ["./packages/core/src/index.ts"],
-      "@docxwell/tiptap": ["./packages/tiptap/src/index.ts"],
-      "@docxwell/react": ["./packages/react/src/index.ts"]
+      "@postwell/docx": ["./packages/docx/src/index.ts"],
+      "@postwell/docx-tiptap": ["./packages/docx-tiptap/src/index.ts"],
+      "@postwell/editor": ["./packages/editor/src/index.ts"],
+      "@postwell/react": ["./packages/react/src/index.ts"]
     }
   },
   "include": ["packages/*/src", "packages/*/test", "apps/*/src"]

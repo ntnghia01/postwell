@@ -1,8 +1,13 @@
 {
-  "name": "@docxwell/tiptap",
-  "version": "0.1.0",
-  "description": "Tiptap extensions for editing DOCX files.",
+  "name": "@postwell/editor",
+  "version": "0.2.0",
+  "description": "Blog post editor for the web, built on Tiptap. Clean HTML, JSON, and image uploads to your own storage.",
   "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ntnghia01/docxwell.git",
+    "directory": "packages/editor"
+  },
   "type": "module",
   "sideEffects": [
     "*.css"
@@ -23,10 +28,10 @@
     "access": "public"
   },
   "keywords": [
-    "docx",
-    "word",
-    "ooxml",
+    "blog",
     "editor",
+    "rich-text",
+    "wysiwyg",
     "tiptap",
     "prosemirror"
   ],
@@ -34,13 +39,11 @@
     "build": "tsc -p tsconfig.json"
   },
   "dependencies": {
-    "@docxwell/core": "workspace:^",
-    "@tiptap/extension-highlight": "^3.35.0",
+    "@tiptap/extension-heading": "^3.35.0",
     "@tiptap/extension-image": "^3.35.0",
-    "@tiptap/extension-subscript": "^3.35.0",
-    "@tiptap/extension-superscript": "^3.35.0",
+    "@tiptap/extension-link": "^3.35.0",
     "@tiptap/extension-table": "^3.35.0",
-    "@tiptap/extension-text-style": "^3.35.0",
+    "@tiptap/extensions": "^3.35.0",
     "@tiptap/starter-kit": "^3.35.0"
   },
   "peerDependencies": {

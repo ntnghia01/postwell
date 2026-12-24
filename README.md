@@ -1,125 +1,122 @@
-# Docxwell
+# Postwell
 
-An open-source DOCX editor for the web, built on [Tiptap](https://tiptap.dev). It opens, edits and saves real `.docx` files in the browser. No server, no upload, no paid tier.
+An open-source blog post editor for web apps, built on [Tiptap](https://tiptap.dev). Add writing to your product with one React component, and keep the content and the images on your own servers.
 
 [Tiếng Việt](README.vi.md)
 
-> **Status: 0.1, early.** Keep a copy of important files. Page breaks and tracked changes are on the [roadmap](#roadmap).
+> **Status: 0.2, early, not on npm yet.** Until the first release, clone the repository and run `pnpm install && pnpm dev`. The API may still change.
 
 ## Why
 
-- **It keeps what it does not understand.** Footnotes, comments, tracked changes, fields, equations, headers and custom XML stay in the file. Paragraphs you do not touch are written back as they were.
-- **It runs entirely in the client.** The engine also works in Node.
-- **Apache-2.0**, for commercial and closed-source products too.
+- **Clean HTML.** `<h2>`, `<ul>`, `<blockquote>`, `<pre>`: no inline styles, no classes to strip. Pasted fonts and colors are dropped, so posts follow your design.
+- **Your storage.** You write one function that stores an image and returns its address. Posts never contain base64.
+- **Safe on the server.** `renderPost` turns JSON into HTML without a DOM and writes only what the editor knows.
+- **Nothing locked in.** It is a normal Tiptap editor under Apache-2.0, also for commercial and closed-source products.
 
 ## Quick start (React)
 
 ```bash
-npm install @docxwell/react @docxwell/core
+npm install @postwell/react @postwell/editor
 ```
 
 ```tsx
-import { openDocx, type DocxDocument } from '@docxwell/core';
-import { DocxEditor, type DocxEditorHandle } from '@docxwell/react';
-import '@docxwell/react/style.css';
-import { useRef, useState } from 'react';
+import { PostEditor } from '@postwell/react';
+import '@postwell/react/style.css';
+import { useState } from 'react';
 
-export function App() {
-  const [document, setDocument] = useState<DocxDocument>();
-  const editor = useRef<DocxEditorHandle>(null);
+export function WritePage() {
+  const [html, setHtml] = useState('');
 
-  if (!document) {
-    return (
-      <input
-        type="file"
-        accept=".docx"
-        onChange={async (e) => {
-          const file = e.target.files?.[0];
-          if (file) setDocument(openDocx(await file.arrayBuffer()));
-        }}
-      />
-    );
-  }
   return (
-    <div style={{ height: '100vh' }}>
-      <DocxEditor
-        ref={editor}
-        document={document}
-        toolbarStart={
-          <button
-            onClick={() => {
-              const { bytes, warnings } = editor.current!.save();
-              // `bytes` is the .docx file. `warnings` lists anything that could not be written.
-            }}
-          >
-            Save
-          </button>
-        }
-      />
-    </div>
+    <PostEditor
+      value={html}
+      onChange={setHtml}
+      onImageUpload={async (file) => {
+        const body = new FormData();
+        body.append('file', file);
+        const response = await fetch('/api/images', { method: 'POST', body });
+        if (!response.ok) throw new Error('Upload failed');
+        const { url } = await response.json();
+        return url; // or { src, alt, title, width, height }
+      }}
+    />
   );
 }
 ```
 
-`labels={vi}` switches the interface to Vietnamese; pass your own object for other languages.
+It works like a form field. An empty post is `''`. In Next.js, use it from a client component (`'use client'`).
 
-## With your own Tiptap editor
+| Prop                                                   |                                                                                   |
+| ------------------------------------------------------ | --------------------------------------------------------------------------------- |
+| `value`, `onChange`                                    | The post, as HTML or as JSON                                                      |
+| `format`                                               | `'html'` (default) or `'json'`                                                    |
+| `onImageUpload`                                        | Stores an image. Without it there is no image button and image files are ignored. |
+| `onImageUploadError`                                   | Replaces the built-in error message                                               |
+| `headingLevels`                                        | Default `[2, 3, 4]`, because the title of the post is the `<h1>`                  |
+| `placeholder`, `labels`                                | Texts. `labels={vi}` is Vietnamese; pass your own object for other languages.     |
+| `editable`, `hideToolbar`, `toolbarStart`, `className` |                                                                                   |
+| `extensions`                                           | More Tiptap extensions                                                            |
 
-```bash
-npm install @docxwell/tiptap @docxwell/core @tiptap/core @tiptap/pm
+The `ref` is the Tiptap `Editor`. Images appear in the post once they are stored, so check `isUploading(editor)` from `@postwell/editor` before publishing.
+
+## Save and show a post
+
+**Never show HTML from a client without checking it.** Anyone can send your API whatever they like, whichever editor you use. The simplest safe way is to store JSON and make the HTML on your server:
+
+```tsx
+<PostEditor format="json" value={json} onChange={setJson} />;
 ```
 
 ```ts
-import { openDocx } from '@docxwell/core';
-import { docxEditorOptions, saveDocx } from '@docxwell/tiptap';
-import '@docxwell/tiptap/style.css';
+// On the server. Throws when the JSON is not a valid post.
+import { renderPost } from '@postwell/editor';
+
+const html = renderPost(json);
+```
+
+If you store HTML instead, run it through a sanitizer such as `sanitize-html` on the server.
+
+To give the published post the look of the editor, load `@postwell/editor/style.css` and use its class. Or skip it and style the plain HTML yourself.
+
+```tsx
+<article className="postwell-content" dangerouslySetInnerHTML={{ __html: html }} />;
+```
+
+## Without React
+
+```ts
+import { postExtensions, toHTML } from '@postwell/editor';
+import '@postwell/editor/style.css';
 import { Editor } from '@tiptap/core';
 
-const editor = new Editor({ element, ...docxEditorOptions(openDocx(bytes)) });
-const { bytes: saved } = saveDocx(editor);
+const editor = new Editor({
+  element,
+  extensions: postExtensions({ onImageUpload, placeholder: 'Write…' }),
+  editorProps: { attributes: { class: 'postwell-content' } },
+  content: html,
+  onUpdate: ({ editor }) => save(toHTML(editor.state.doc)),
+});
 ```
 
-`DocxKit` replaces StarterKit. Word has flat paragraphs with styles where StarterKit has headings and nested lists, so use `setDocxHeading`, `setDocxStyle`, `toggleDocxList`, `setDocxAlign` and `changeDocxIndent`. Marks such as `toggleBold` work as usual.
+There is no toolbar here; build one with Tiptap commands such as `toggleBold`, `setHeading` and `uploadImages(files)`.
 
-## Without an editor
+## Word files
+
+`@postwell/docx` is a separate, optional package that reads and writes `.docx`. Exporting a post works today, for text and base64 images; images that are links are not downloaded:
 
 ```ts
-import { createDocx, openDocx } from '@docxwell/core';
+import { createDocx } from '@postwell/docx';
 
-// Export the JSON of any standard Tiptap document.
-const { bytes } = createDocx().save(tiptapEditor.getJSON());
-
-// Change a file in Node.
-const doc = openDocx(await readFile('in.docx'));
-const content = structuredClone(doc.content);
-await writeFile('out.docx', doc.save(content).bytes);
+const { bytes, warnings } = createDocx().save(json);
 ```
 
-Keep the `DocxDocument` for as long as the content is being edited. The content refers to parts of the original file that only the document holds.
-
-## What works
-
-|                 | Edit                                                                           | Kept, not editable yet                                                                                             |
-| --------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------ |
-| Text            | bold, italic, underline, strike, font, size, color, highlight, super/subscript | caps, spacing, theme colors, other effects                                                                         |
-| Paragraphs      | styles, headings, alignment, indent, page breaks                               | borders, tab stops, frames                                                                                         |
-| Lists           | bullets, numbers, nesting, the file's own numbering                            |                                                                                                                    |
-| Tables          | rows, columns, merged cells, widths                                            | table styles (shown with plain borders), irregular tables                                                          |
-| Images          | insert, delete                                                                 | position of floating images, drawings, charts                                                                      |
-| Links           | web, email, phone, bookmarks                                                   | links to files                                                                                                     |
-| Everything else |                                                                                | headers and footers, footnotes, comments, tracked changes, fields, tables of contents, content controls, equations |
-
-Known limits: content is shown as one long page; a link loses its tooltip when its paragraph is edited; text whose style is bold cannot be made regular; fonts must be installed or loaded by your page.
-
-## Security
-
-DOCX files are untrusted input. The parser refuses DOCTYPE (so no entity attacks), limits the unpacked size, allows only web, email, phone and in-document links, and never loads remote images. Set `maxUncompressedSize` in `openDocx` to match your needs. Macros in a file are never run, but they are kept, as is any other content of the file.
+Turning a Word file into a clean post is planned for 0.4. To edit Word files themselves, see [`@postwell/docx-tiptap`](packages/docx-tiptap).
 
 ## Roadmap
 
-1. **0.2** Pages, headers and footers
-2. **0.3** Comments and tracked changes
-3. **0.4** Real-time collaboration (Yjs), Vue, and a Python widget for Jupyter and Streamlit
+1. **0.3** Writing experience: `/` menu, floating toolbar, image captions and alt text, video embeds, code highlighting
+2. **0.4** Import from Word: open a `.docx` or paste from Word and get a clean post
+3. Later: Vue
 
 ## Development
 
@@ -132,13 +129,14 @@ pnpm test
 pnpm lint && pnpm typecheck
 ```
 
-| Package                               | Purpose                                      |
-| ------------------------------------- | -------------------------------------------- |
-| [`@docxwell/core`](packages/core)     | Reads and writes DOCX. No editor dependency. |
-| [`@docxwell/tiptap`](packages/tiptap) | Tiptap extensions                            |
-| [`@docxwell/react`](packages/react)   | Editor component with a toolbar              |
+| Package                                         | Purpose                                                    |
+| ----------------------------------------------- | ---------------------------------------------------------- |
+| [`@postwell/react`](packages/react)             | Editor component with a toolbar                            |
+| [`@postwell/editor`](packages/editor)           | The editor without a user interface, and `renderPost`      |
+| [`@postwell/docx`](packages/docx)               | Optional. Reads and writes DOCX. No editor dependency.     |
+| [`@postwell/docx-tiptap`](packages/docx-tiptap) | Optional. Tiptap extensions for editing Word files as such |
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Docxwell is not affiliated with Tiptap or Microsoft.
+See [CONTRIBUTING.md](CONTRIBUTING.md). Postwell is not affiliated with Tiptap or Microsoft.
 
 ## License
 

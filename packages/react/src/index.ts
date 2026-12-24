@@ -1,3 +1,3 @@
-export { DocxEditor, type DocxEditorHandle, type DocxEditorProps } from './editor.js';
+export { PostEditor, type PostEditorProps } from './editor.js';
 export { en, type Labels, vi } from './labels.js';
-export { DocxToolbar, type DocxToolbarProps } from './toolbar.js';
+export { PostToolbar, type PostToolbarProps } from './toolbar.js';
