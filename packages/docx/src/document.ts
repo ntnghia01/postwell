@@ -51,7 +51,7 @@ export class DocxDocument {
   }
 
   /**
-   * Writes a DOCX file with `content` as its body. Accepts what the Docxwell editor produces
+   * Writes a DOCX file with `content` as its body. Accepts what the Postwell editor produces
    * and the JSON of a standard Tiptap document. The open document is not changed, so it can be
    * saved any number of times.
    */

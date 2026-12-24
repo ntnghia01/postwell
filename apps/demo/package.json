@@ -1,5 +1,5 @@
 {
-  "name": "@docxwell/demo",
+  "name": "@postwell/demo",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -8,10 +8,11 @@
     "build": "vite build"
   },
   "dependencies": {
-    "@docxwell/core": "workspace:^",
-    "@docxwell/react": "workspace:^",
+    "@postwell/react": "workspace:^",
     "react": "^19.3.0",
-    "react-dom": "^19.3.0"
+    "react-dom": "^19.3.0",
+    "@postwell/editor": "workspace:^",
+    "@tiptap/core": "^3.35.0"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^6.4.0",

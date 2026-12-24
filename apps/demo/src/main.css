@@ -1,57 +1,61 @@
 body {
   margin: 0;
-}
-main {
-  display: flex;
-  flex-direction: column;
-  height: 100dvh;
+  background: #f6f7f9;
+  color: #2a303c;
   font:
-    14px system-ui,
+    16px system-ui,
     sans-serif;
 }
-main > .docxwell-editor {
-  flex: 1;
+main {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  gap: 32px;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 24px;
+}
+section {
+  min-width: 0;
 }
 header {
   display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 14px;
-  border-bottom: 1px solid #dfe3ea;
+  gap: 12px;
+  margin-bottom: 16px;
 }
-header span {
+header input {
   flex: 1;
-  overflow: hidden;
-  color: #667085;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  min-width: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font:
+    700 28px system-ui,
+    sans-serif;
 }
-header :is(button, label) {
-  position: relative;
-  padding: 6px 12px;
-  border: 1px solid #dfe3ea;
-  border-radius: 7px;
-  background: #fff;
+header button {
+  padding: 0 18px;
+  border: 0;
+  border-radius: 8px;
+  background: #2f6bed;
+  color: #fff;
   font: inherit;
   cursor: pointer;
 }
-header label:focus-within {
-  outline: 2px solid #2f6bed;
+.label {
+  margin: 0 0 12px;
+  color: #667085;
+  font-size: 13px;
+  font-weight: 600;
 }
-header label input {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  opacity: 0;
-  cursor: pointer;
+article {
+  margin-bottom: 32px;
 }
-header .primary {
-  border-color: #2f6bed;
-  background: #2f6bed;
-  color: #fff;
-}
-[role="alert"] {
-  margin: 0;
-  padding: 8px 14px;
-  background: #fff4e5;
+.source {
+  padding: 14px;
+  border: 1px solid #dfe3ea;
+  border-radius: 8px;
+  background: #fff;
+  font-size: 13px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }

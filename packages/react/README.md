@@ -1,7 +1,11 @@
-# @docxwell/react
+# @postwell/react
 
-Ready-made DOCX editor component for React.
+Ready-made blog post editor component for React.
 
-Part of Docxwell, an open-source DOCX editor for the web. The main README of the repository has examples, supported features and known limits.
+```tsx
+<PostEditor value={html} onChange={setHtml} onImageUpload={upload} />;
+```
+
+Part of [Postwell](https://github.com/ntnghia01/docxwell), an open-source blog post editor for web apps. The main README has examples and all options.
 
 Apache-2.0

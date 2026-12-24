@@ -1,5 +1,5 @@
 {
-  "name": "docxwell-monorepo",
+  "name": "postwell-monorepo",
   "private": true,
   "type": "module",
   "license": "Apache-2.0",
@@ -9,7 +9,7 @@
   },
   "scripts": {
     "build": "pnpm --filter './packages/*' build",
-    "dev": "pnpm build && pnpm --filter @docxwell/demo dev",
+    "dev": "pnpm build && pnpm --filter @postwell/demo dev",
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "lint": "biome check .",

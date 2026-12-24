@@ -4,7 +4,7 @@
     {
       "name": "demo",
       "runtimeExecutable": "pnpm",
-      "runtimeArgs": ["--filter", "@docxwell/demo", "dev"],
+      "runtimeArgs": ["--filter", "@postwell/demo", "dev"],
       "port": 5183
     }
   ]

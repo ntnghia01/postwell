@@ -1,40 +1,40 @@
-# Docxwell
+# Postwell
 
-DOCX editor mã nguồn mở cho web, xây trên [Tiptap](https://tiptap.dev). Mở, sửa và lưu file `.docx` thật ngay trong trình duyệt: không cần server, không tải file lên đâu cả, không có bản trả phí.
+Trình soạn thảo bài blog mã nguồn mở cho ứng dụng web, xây trên [Tiptap](https://tiptap.dev). Thêm tính năng viết bài bằng một component React; nội dung và ảnh nằm trên server của bạn.
 
-> **Trạng thái: 0.1, giai đoạn đầu.** Hãy giữ bản sao của file quan trọng. Phân trang và tracked changes nằm trong lộ trình.
+> **Trạng thái: 0.2, giai đoạn đầu, chưa có trên npm.** Trước bản phát hành đầu tiên, hãy clone repo rồi chạy `pnpm install && pnpm dev`. API còn có thể thay đổi.
 
 ## Vì sao có dự án này
 
-- **Giữ lại những gì chưa hiểu.** Footnote, comment, tracked changes, field, công thức, header và XML tùy chỉnh vẫn nằm trong file. Đoạn nào bạn không sửa thì được ghi lại như cũ.
-- **Chạy hoàn toàn ở client.** Engine cũng chạy được trên Node.
-- **Giấy phép Apache-2.0**, dùng được cho cả sản phẩm thương mại và mã nguồn đóng.
+- **HTML sạch.** `<h2>`, `<ul>`, `<blockquote>`, `<pre>`, không có style chèn thẳng vào thẻ. Font và màu khi dán bị bỏ, nên bài viết theo đúng thiết kế của bạn.
+- **Lưu ảnh ở đâu là do bạn.** Bạn viết một hàm lưu ảnh và trả về địa chỉ. Bài viết không chứa base64.
+- **An toàn trên server.** `renderPost` đổi JSON thành HTML mà không cần DOM, và chỉ ghi ra những gì editor biết.
+- **Không bị khóa chặt.** Bên dưới là editor Tiptap bình thường, giấy phép Apache-2.0, dùng được cho cả sản phẩm thương mại và mã nguồn đóng.
 
 ## Bắt đầu nhanh
 
 ```bash
-npm install @docxwell/react @docxwell/core
+npm install @postwell/react @postwell/editor
 ```
 
 ```tsx
-import { openDocx } from '@docxwell/core';
-import { DocxEditor, vi } from '@docxwell/react';
-import '@docxwell/react/style.css';
+import { PostEditor, vi } from '@postwell/react';
+import '@postwell/react/style.css';
 
-const document = openDocx(await file.arrayBuffer());
-
-<DocxEditor ref={editor} document={document} labels={vi} />;
-
-const { bytes, warnings } = editor.current.save();
+<PostEditor value={html} onChange={setHtml} onImageUpload={upload} labels={vi} />;
 ```
 
-Ví dụ đầy đủ, cách dùng với Tiptap có sẵn, bảng tính năng và các giới hạn đã biết: xem [README tiếng Anh](README.md).
+`upload` nhận một `File` và trả về địa chỉ ảnh đã lưu.
+
+**Đừng hiển thị HTML do client gửi lên khi chưa kiểm tra.** Cách an toàn đơn giản nhất là dùng `format="json"`, lưu JSON, rồi gọi `renderPost(json)` từ `@postwell/editor` trên server.
+
+Ví dụ đầy đủ, danh sách thuộc tính, cách dùng không cần React và phần file Word: xem [README tiếng Anh](README.md).
 
 ## Lộ trình
 
-1. **0.2** Phân trang, header và footer
-2. **0.3** Comment và tracked changes
-3. **0.4** Cộng tác thời gian thực (Yjs), Vue, widget Python cho Jupyter và Streamlit
+1. **0.3** Trải nghiệm viết: menu `/`, thanh công cụ nổi, chú thích và alt cho ảnh, nhúng video, tô màu code
+2. **0.4** Nhập từ Word: mở `.docx` hoặc dán từ Word thành bài viết sạch
+3. Sau đó: Vue
 
 ## Giấy phép
 

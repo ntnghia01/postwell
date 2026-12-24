@@ -5,7 +5,7 @@ import {
   isSafeHref,
   type SaveResult,
   stylesToCss,
-} from '@docxwell/core';
+} from '@postwell/docx';
 import { type Editor, Extension } from '@tiptap/core';
 import { Highlight } from '@tiptap/extension-highlight';
 import { Subscript } from '@tiptap/extension-subscript';
@@ -80,12 +80,12 @@ export const DocxKit = Extension.create<DocxKitOptions>({
   },
 
   addProseMirrorPlugins() {
-    const scope = `docxwell-${++scopes}`;
+    const scope = `postwell-docx-${++scopes}`;
     const css = stylesToCss(this.options.document.styles, `.${scope}`);
     const nonce = this.editor.options.injectNonce;
     return [
       new Plugin({
-        props: { attributes: { class: `docxwell ${scope}` } },
+        props: { attributes: { class: `postwell-docx ${scope}` } },
         view(view) {
           const element = view.dom.ownerDocument.createElement('style');
           if (nonce) element.nonce = nonce;

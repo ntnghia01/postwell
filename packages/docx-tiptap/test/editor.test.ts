@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
-import { createDocx, type DocNode, type DocxDocument, openDocx } from '@docxwell/core';
+import { createDocx, type DocNode, type DocxDocument, openDocx } from '@postwell/docx';
 import { Editor } from '@tiptap/core';
 import { afterEach, describe, expect, it } from 'vitest';
-import { bodyOf, open } from '../../core/test/helpers.js';
+import { bodyOf, open } from '../../docx/test/helpers.js';
 import { docxEditorOptions, flattenLists, saveDocx } from '../src/index.js';
 
 let editor: Editor;
@@ -155,7 +155,7 @@ describe('DocxKit', () => {
     own.destroy();
     expect(
       [...document.head.querySelectorAll('style')].filter((s) =>
-        s.textContent!.includes('.docxwell-'),
+        s.textContent!.includes('.postwell-docx-'),
       ),
     ).toEqual([]);
     expect(document.head.children.length).toBeLessThanOrEqual(before + 1);

@@ -7,7 +7,7 @@ import {
   newListId,
   type ParagraphAttrs,
   paragraphCss,
-} from '@docxwell/core';
+} from '@postwell/docx';
 import { type CommandProps, InputRule, mergeAttributes, Node } from '@tiptap/core';
 import type { Node as PMNode } from '@tiptap/pm/model';
 import { type EditorState, Plugin, PluginKey, type Transaction } from '@tiptap/pm/state';

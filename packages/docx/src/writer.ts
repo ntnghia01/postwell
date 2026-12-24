@@ -276,8 +276,8 @@ export class Writer {
     let rel = this.media.get(src);
     if (!rel) {
       let n = 1;
-      while (this.pkg.has(`word/media/docxwell${n}.${image.ext}`)) n++;
-      const path = `word/media/docxwell${n}.${image.ext}`;
+      while (this.pkg.has(`word/media/postwell${n}.${image.ext}`)) n++;
+      const path = `word/media/postwell${n}.${image.ext}`;
       rel = this.pkg.addPart(this.part, 'image', path, image.bytes, image.mime);
       this.media.set(src, rel);
     }

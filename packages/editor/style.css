@@ -1,0 +1,122 @@
+/* The look of a post. Put class="postwell-content" on the published post to match the editor. */
+.postwell-content {
+  --postwell-line: color-mix(in srgb, currentColor 18%, transparent);
+  --postwell-shade: color-mix(in srgb, currentColor 6%, transparent);
+  --postwell-link: #2f6bed;
+  line-height: 1.7;
+  overflow-wrap: break-word;
+  outline: none;
+}
+.postwell-content > :first-child {
+  margin-top: 0;
+}
+.postwell-content :is(p, ul, ol, blockquote, pre, table, img) {
+  margin: 0 0 1em;
+}
+/* An empty line stays visible, as in the editor. */
+.postwell-content p:empty {
+  min-height: 1lh;
+}
+.postwell-content :is(h1, h2, h3, h4, h5, h6) {
+  margin: 1.6em 0 0.5em;
+  line-height: 1.3;
+}
+.postwell-content :is(ul, ol) {
+  padding-left: 1.6em;
+}
+.postwell-content li > :is(p, ul, ol) {
+  margin-bottom: 0.3em;
+}
+.postwell-content a {
+  color: var(--postwell-link);
+  text-decoration: underline;
+}
+.postwell-content blockquote {
+  padding-left: 1em;
+  border-left: 3px solid var(--postwell-line);
+}
+.postwell-content blockquote > :last-child {
+  margin-bottom: 0;
+}
+.postwell-content code {
+  padding: 0.15em 0.35em;
+  border-radius: 4px;
+  background: var(--postwell-shade);
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.9em;
+}
+.postwell-content pre {
+  overflow-x: auto;
+  padding: 1em;
+  border-radius: 8px;
+  background: var(--postwell-shade);
+  line-height: 1.5;
+}
+.postwell-content pre code {
+  padding: 0;
+  background: none;
+}
+.postwell-content hr {
+  margin: 2em 0;
+  border: 0;
+  border-top: 1px solid var(--postwell-line);
+}
+.postwell-content img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+.postwell-content table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.postwell-content :is(td, th) {
+  position: relative;
+  padding: 0.5em 0.7em;
+  border: 1px solid var(--postwell-line);
+  text-align: left;
+  vertical-align: top;
+}
+.postwell-content th {
+  background: var(--postwell-shade);
+}
+.postwell-content :is(td, th) > :last-child {
+  margin-bottom: 0;
+}
+
+/* Only while editing. */
+.postwell-content.ProseMirror {
+  white-space: pre-wrap;
+}
+.postwell-content .is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  opacity: 0.45;
+  pointer-events: none;
+}
+.postwell-content .ProseMirror-selectednode {
+  outline: 2px solid var(--postwell-link);
+}
+.postwell-content .selectedCell::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--postwell-link) 18%, transparent);
+  pointer-events: none;
+}
+.postwell-uploading img {
+  opacity: 0.5;
+  animation: postwell-uploading 1.2s ease-in-out infinite alternate;
+}
+@keyframes postwell-uploading {
+  to {
+    opacity: 0.25;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .postwell-uploading img {
+    animation: none;
+  }
+}
